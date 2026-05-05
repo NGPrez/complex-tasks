@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 1: Візитні картки</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+        // Запитуємо дані у користувача
+        var name = prompt('Введіть ваше ім\'я та прізвище:', 'Pavlo Bondar');
+        var position = prompt('Введіть вашу посаду (спеціальність):', 'computer engineering');
+        var phone = prompt('Введіть ваш телефон:', '067-888-88-88');
+
+        // Формуємо HTML-код однієї візитки (як комірки)
+        var visitcard = '<table width="100%" border="0">' +
+            '<tr>' +
+            '<td align="center" valign="middle">' +
+            '<img src="images/visit_card.svg" alt="Логотип">' +
+            '</td>' +
+            '<td align="center">' +
+            '<b>' + name + '</b><br>' +
+            '<i>' + position + '</i><br>' +
+            '<font color="blue">' + phone + '</font>' +
+            '</td>' +
+            '</tr>' +
+            '</table>';
+
+        // Виводимо загальну таблицю 12 на 3
+        document.write('<table width="100%" border="0" align="center" cellpadding="10" cellspacing="5">');
+        
+        for(var y = 0; y < 12; y++) {
+            document.write('<tr>');
+            for(var x = 0; x < 3; x++) {
+                // Додаємо пунктирну рамку для кожної візитки, щоб було зручно "вирізати"
+                document.write('<td align="center" style="border: 1px dashed #333; width: 33%;">');
+                document.write(visitcard);
+                document.write('</td>');
+            }
+            document.write('</tr>');
+        }
+        
+        document.write('</table>');
+    </script>
+
+</body>
+</html>

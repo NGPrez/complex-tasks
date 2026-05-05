@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 4: Розгалужений обчислювальний процес</title>
+    <style>
+        table { border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid black; padding: 8px 15px; text-align: center; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+
+    <h2>Завдання 4: Обчислення функції (Варіант 9)</h2>
+    
+    <script type="text/javascript">
+        var startX = parseFloat(prompt("Введіть початкове значення x:", "-6"));
+        var endX = parseFloat(prompt("Введіть кінцеве значення x:", "6"));
+        var stepX = parseFloat(prompt("Введіть крок зміни x:", "2"));
+
+        document.write("<table>");
+        document.write("<tr><th>x</th><th>U(x)</th></tr>");
+
+        for (var x = startX; x <= endX; x += stepX) {
+            var u;
+            
+
+            if (x <= -1) {
+                u = Math.sin(x) + Math.tan(x);
+            } else if (x > -1 && x <= 1) {
+                u = Math.pow(x, 2) + 2 * Math.pow(x, 3);
+            } else if (x > 1) {
+                u = Math.sqrt(Math.pow(x, 3)) - Math.exp(x); 
+            }
+            
+            document.write("<tr><td>" + x.toFixed(1) + "</td><td>" + u.toFixed(4) + "</td></tr>");
+        }
+        
+        document.write("</table>");
+    </script>
+
+</body>
+</html>
